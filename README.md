@@ -56,7 +56,7 @@ Step 2: Converting analog signals into digital values using ADC
 
 1.The LDR generates an analog voltage, but the microcontroller cannot directly perform numerical comparisons on that analog voltage.
 2.Therefore, the ADC (Analog-to-Digital Converter) converts the analog voltage into a digital value.
-3.The LPC2148 contains a 10-bit ADC.
+3.The LPC2129 contains a 10-bit ADC.
 4.A 10-bit ADC produces digital values ranging from 0 to 1023.
 For example, assuming a 3.3 V ADC reference:
 Analog voltage	ADC value
@@ -70,7 +70,7 @@ The microcontroller continuously reads the ADC value to understand the surroundi
 
 Step 3: Comparing the ADC value with a predefined threshold
 
-1.The LPC2148 receives the digital value from the ADC.
+1.The LPC2129 receives the digital value from the ADC.
 2.It compares the ADC value with a predefined threshold value stored in the program.
 3.Depending on the comparison result, the microcontroller determines whether the environment is bright or dark.
 For example, assume:
@@ -83,7 +83,7 @@ The actual direction depends on how the LDR and fixed resistor are connected.
 
 Step 4: Automatic street light control
 
-1.After identifying the surrounding light conditions, the LPC2148 controls the street lights.
+1.After identifying the surrounding light conditions, the LPC2129 controls the street lights.
 2.During daytime, when sufficient sunlight is available, the microcontroller switches OFF the street lights.
 3.During nighttime, when the light intensity falls below the configured level, the microcontroller switches ON the street lights.
 4.The microcontroller uses GPIO output pins to control a relay or transistor driver circuit.
@@ -94,7 +94,7 @@ Step 5: Maintaining time and date using RTC
 1.The RTC (Real-Time Clock) is used to maintain the current time and date.
 2.The RTC continuously maintains hours, minutes, seconds, day, month, and year.
 3.It uses a backup battery to preserve time even when the main power supply is disconnected.
-4.The LPC2148 communicates with the RTC to read the current time and date.
+4.The LPC2129 communicates with the RTC to read the current time and date.
 5.The microcontroller uses this information to determine whether the current time falls within the configured street light operating schedule.
 For example:
 -->ON time: 6:00 PM.
