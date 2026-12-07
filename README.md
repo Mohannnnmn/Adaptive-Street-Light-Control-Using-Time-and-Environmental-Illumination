@@ -20,11 +20,19 @@ The system uses an ADC to convert the LDR's analog output into a digital value. 
 ## 🛠️ Hardware Components
 
 - LPC2129 ARM7 Microcontroller
+- <img width="500" height="390" alt="lpc2148 deeloped image" src="https://github.com/user-attachments/assets/802fbd99-efb8-4f82-ba05-d48158a7d7cd" />
 - LDR Sensor
 - ADC
 - RTC
+- 
 - 4×4 Matrix Keypad
+- 
+<img width="554" height="554" alt="keypad" src="https://github.com/user-attachments/assets/3c356c89-a0ec-4bdb-b42d-699f48748b39" />
+
 - 16×2 LCD Display
+- 
+- <img width="447" height="447" alt="lcd image" src="https://github.com/user-attachments/assets/fd4f8fb3-668a-4ab3-8df0-1e16922ef53e" />
+
 - LEDs
 - Buzzer
 - Power Supply
@@ -39,6 +47,12 @@ The system uses an ADC to convert the LDR's analog output into a digital value. 
 
 The main objective of this project is to automatically control street lights depending on the surrounding light intensity and a predefined time schedule. It also allows the user to configure the time and operating schedule manually through a keypad.
 
+
+BLOCK DIAGRAM
+<img width="1536" height="1024" alt="project block" src="https://github.com/user-attachments/assets/6d4b5c83-ed57-4ec7-9a49-2e7597ef2971" />
+
+
+
 Step 1: Detecting the surrounding light using LDR
 
 1.The LDR (Light Dependent Resistor) is used to detect the intensity of light in the surrounding environment.
@@ -51,6 +65,8 @@ Example:
 - Bright sunlight → Lower LDR resistance.
 - Darkness → Higher LDR resistance.
 This analog voltage is provided to the ADC input of the LPC2129.
+
+
 
 Step 2: Converting analog signals into digital values using ADC
 
@@ -78,6 +94,7 @@ For example, assume:
 -->ADC value = 250 → Environment is bright.
 -->ADC value = 700 → Environment is dark.
 
+<img width="1600" height="582" alt="leds off" src="https://github.com/user-attachments/assets/60d8daf0-472c-422d-a791-751c0ded5097" />
 **NOTE:** This comparison assumes your voltage-divider arrangement produces a higher ADC value in darkness. 
 The actual direction depends on how the LDR and fixed resistor are connected.
 
@@ -111,7 +128,10 @@ The user can perform operations such as:
 4. Configure the street light OFF time.
 5. Change the light intensity threshold.
 6.When the user presses a keypad button, the LPC2148 scans the keypad and identifies the pressed key.
+
 7.Based on the selected option, the microcontroller updates the RTC or the corresponding schedule and threshold variables.
+
+<img width="867" height="1156" alt="lpc2148 real kit" src="https://github.com/user-attachments/assets/f39571a4-750b-4c20-a44a-63375efa5eeb" />
 
 Step 7: Displaying information using LCD
 
@@ -123,6 +143,9 @@ It displays important information such as:
 -->Street light status (ON/OFF).
 -->Configured threshold value.
 -->Scheduled ON and OFF times.
+PROTEUS 
+
+<img width="873" height="614" alt="protues image" src="https://github.com/user-attachments/assets/2f9a704d-1599-489d-b6b3-e7f3b85e9db0" />
 
 ## 📂 Project Structure
 
