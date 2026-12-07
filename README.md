@@ -37,13 +37,92 @@ The system uses an ADC to convert the LDR's analog output into a digital value. 
 
 ## ⚙️ Working Principle
 
-1. The LDR senses the surrounding light intensity.
-2. The ADC converts the analog sensor output into a digital value.
-3. The LPC2129 compares the ADC value with a predefined threshold.
-4. Based on the comparison, the street lights are switched ON or OFF.
-5. The RTC maintains the current time and date.
-6. The keypad allows the user to configure the RTC and street light schedule.
-7. The LCD displays the current time, date, ADC value, and street light status.
+The main objective of this project is to automatically control street lights depending on the surrounding light intensity and a predefined time schedule. It also allows the user to configure the time and operating schedule manually through a keypad.
+
+Step 1: Detecting the surrounding light using LDR
+
+1.The LDR (Light Dependent Resistor) is used to detect the intensity of light in the surrounding environment.
+2.Its resistance changes depending on the amount of light falling on its surface.
+3.During daytime, when sunlight is high, the resistance of the LDR decreases.
+4.During nighttime, when the surrounding light intensity decreases, its resistance increases.
+5.The LDR is connected in a voltage divider circuit to generate a corresponding analog voltage.
+
+Example:
+- Bright sunlight → Lower LDR resistance.
+- Darkness → Higher LDR resistance.
+This analog voltage is provided to the ADC input of the LPC2129.
+
+Step 2: Converting analog signals into digital values using ADC
+
+1.The LDR generates an analog voltage, but the microcontroller cannot directly perform numerical comparisons on that analog voltage.
+2.Therefore, the ADC (Analog-to-Digital Converter) converts the analog voltage into a digital value.
+3.The LPC2148 contains a 10-bit ADC.
+4.A 10-bit ADC produces digital values ranging from 0 to 1023.
+For example, assuming a 3.3 V ADC reference:
+Analog voltage	ADC value
+0 V            	0
+0.8 V         	248
+1.65 V        	512
+2.5 V         	775
+3.3 V         	1023
+
+The microcontroller continuously reads the ADC value to understand the surrounding light conditions.
+
+Step 3: Comparing the ADC value with a predefined threshold
+
+1.The LPC2148 receives the digital value from the ADC.
+2.It compares the ADC value with a predefined threshold value stored in the program.
+3.Depending on the comparison result, the microcontroller determines whether the environment is bright or dark.
+For example, assume:
+-->Threshold value = 400.
+-->ADC value = 250 → Environment is bright.
+-->ADC value = 700 → Environment is dark.
+
+**NOTE:** This comparison assumes your voltage-divider arrangement produces a higher ADC value in darkness. 
+The actual direction depends on how the LDR and fixed resistor are connected.
+
+Step 4: Automatic street light control
+
+1.After identifying the surrounding light conditions, the LPC2148 controls the street lights.
+2.During daytime, when sufficient sunlight is available, the microcontroller switches OFF the street lights.
+3.During nighttime, when the light intensity falls below the configured level, the microcontroller switches ON the street lights.
+4.The microcontroller uses GPIO output pins to control a relay or transistor driver circuit.
+5.The relay or driver circuit switches the actual street lights.
+
+Step 5: Maintaining time and date using RTC
+
+1.The RTC (Real-Time Clock) is used to maintain the current time and date.
+2.The RTC continuously maintains hours, minutes, seconds, day, month, and year.
+3.It uses a backup battery to preserve time even when the main power supply is disconnected.
+4.The LPC2148 communicates with the RTC to read the current time and date.
+5.The microcontroller uses this information to determine whether the current time falls within the configured street light operating schedule.
+For example:
+-->ON time: 6:00 PM.
+-->OFF time: 6:00 AM.
+The RTC helps the controller follow this schedule.
+
+Step 6: Configuring the RTC and schedule using a keypad
+
+The keypad provides an interface between the user and the microcontroller.
+The user can perform operations such as:
+1. Set the current time.
+2. Set the current date.
+3. Configure the street light ON time.
+4. Configure the street light OFF time.
+5. Change the light intensity threshold.
+6.When the user presses a keypad button, the LPC2148 scans the keypad and identifies the pressed key.
+7.Based on the selected option, the microcontroller updates the RTC or the corresponding schedule and threshold variables.
+
+Step 7: Displaying information using LCD
+
+The LCD acts as the monitoring interface of your project.
+It displays important information such as:
+-->Current time.
+-->Current date.
+-->ADC value received from the LDR.
+-->Street light status (ON/OFF).
+-->Configured threshold value.
+-->Scheduled ON and OFF times.
 
 ## 📂 Project Structure
 
