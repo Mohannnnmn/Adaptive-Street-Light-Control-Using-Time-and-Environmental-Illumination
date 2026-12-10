@@ -40,13 +40,11 @@ The system uses an ADC to convert the LDR's analog output into a digital value. 
 - Keil µVision IDE
 - Flash Magic
 
+- <img width="1536" height="1024" alt="LPC2148 Microcontroller System Diagram" src="https://github.com/user-attachments/assets/1ee4bafb-46fc-4132-9758-2c91b1f94b53" />
+
 ## ⚙️ Working Principle
 
 The main objective of this project is to automatically control street lights depending on the surrounding light intensity and a predefined time schedule. It also allows the user to configure the time and operating schedule manually through a keypad.
-
-
-BLOCK DIAGRAM
-<img width="1536" height="1024" alt="project block" src="https://github.com/user-attachments/assets/6d4b5c83-ed57-4ec7-9a49-2e7597ef2971" />
 
 STEP 1: Detecting the surrounding light using LDR
 
